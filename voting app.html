@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voting Application</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .content {
+            padding: 40px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        /* Login Section */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        /* Candidates Section */
+        .candidates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .candidate-card {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            transform: translateY(0);
+        }
+
+        .candidate-card:hover {
+            transform: translateY(-10px);
+            border-color: #667eea;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .candidate-card.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .candidate-avatar {
+            width: 80px;
+            height: 80px;
+            background: #667eea;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+
+        .candidate-card.selected .candidate-avatar {
+            background: white;
+            color: #667eea;
+        }
+
+        .candidate-name {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .candidate-position {
+            font-size: 0.9em;
+            opacity: 0.7;
+        }
+
+        /* Signature Canvas */
+        .signature-box {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        #signatureCanvas {
+            border: 2px dashed #667eea;
+            border-radius: 8px;
+            background: white;
+            cursor: crosshair;
+            display: block;
+            width: 100%;
+            margin-bottom: 15px;
+            touch-action: none;
+        }
+
+        .signature-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Buttons */
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+
+        /* Alert Messages */
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            animation: slideDown 0.4s ease-out;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 5px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🗳️ Voting System</h1>
+            <p>Secure & Anonymous Voting Platform</p>
+        </div>
+
+        <div class="content">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <!-- Login Section -->
+            <div class="section active" id="loginSection">
+                <h2 style="margin-bottom: 20px;">Login to Vote</h2>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="fullName" placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="email" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label>Voter ID</label>
+                    <input type="text" id="voterId" placeholder="Enter your voter ID">
+                </div>
+                <button class="btn-primary" onclick="loginUser()">Proceed to Voting</button>
+            </div>
+
+            <!-- Candidates Section -->
+            <div class="section" id="candidatesSection">
+                <h2 style="margin-bottom: 20px;">Select a Candidate</h2>
+                <div class="candidates-grid" id="candidatesGrid"></div>
+                <button class="btn-secondary" onclick="goBack('loginSection')">Back</button>
+                <button class="btn-primary" onclick="goToSignature()">Continue to Signature</button>
+            </div>
+
+            <!-- Signature Section -->
+            <div class="section" id="signatureSection">
+                <h2 style="margin-bottom: 20px;">Verify with Signature</h2>
+                <p style="margin-bottom: 15px; color: #666;">Please sign below to confirm your vote</p>
+                <div class="signature-box">
+                    <canvas id="signatureCanvas" aria-label="Signature pad"></canvas>
+                    <div class="signature-buttons">
+                        <button class="btn-secondary btn-small" onclick="clearSignature()">Clear</button>
+                        <button class="btn-primary btn-small" onclick="goBack('candidatesSection')">Back</button>
+                        <button class="btn-primary btn-small" onclick="submitVote()">Submit Vote</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Confirmation Section -->
+            <div class="section" id="confirmationSection">
+                <div class="alert alert-success">
+                    <h3>✓ Vote Submitted Successfully!</h3>
+                    <p>Thank you for voting. Your vote has been recorded securely.</p>
+                </div>
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-top: 20px;">
+                    <p><strong>Voter:</strong> <span id="confirmName"></span></p>
+                    <p><strong>Selected Candidate:</strong> <span id="confirmCandidate"></span></p>
+                    <p><strong>Time:</strong> <span id="confirmTime"></span></p>
+                </div>
+                <button class="btn-primary" onclick="resetApp()">Vote Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const candidates = [
+            { id: 1, name: "John Smith", position: "Presidential Candidate", emoji: "👨‍💼" },
+            { id: 2, name: "Sarah Johnson", position: "Presidential Candidate", emoji: "👩‍💼" },
+            { id: 3, name: "Mike Brown", position: "Presidential Candidate", emoji: "👨‍⚖️" },
+            { id: 4, name: "Emily Davis", position: "Presidential Candidate", emoji: "👩‍🎓" }
+        ];
+
+        let currentUser = null;
+        let selectedCandidate = null;
+        let votes = [];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCandidates();
+            setupSignatureCanvas();
+        });
+
+        function renderCandidates() {
+            const grid = document.getElementById('candidatesGrid');
+            grid.innerHTML = candidates.map(candidate => `
+                <div class="candidate-card" onclick="selectCandidate(${candidate.id})" id="candidate-${candidate.id}">
+                    <div class="candidate-avatar">${candidate.emoji}</div>
+                    <div class="candidate-name">${candidate.name}</div>
+                    <div class="candidate-position">${candidate.position}</div>
+                </div>
+            `).join('');
+        }
+
+        function loginUser() {
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const voterId = document.getElementById('voterId').value.trim();
+
+            if (!fullName || !email || !voterId) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            currentUser = { fullName, email, voterId };
+            switchSection('candidatesSection');
+            updateProgress(33);
+        }
+
+        function selectCandidate(candidateId) {
+            selectedCandidate = candidates.find(c => c.id === candidateId);
+            document.querySelectorAll('.candidate-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            document.getElementById(`candidate-${candidateId}`).classList.add('selected');
+        }
+
+        function goToSignature() {
+            if (!selectedCandidate) {
+                alert('Please select a candidate');
+                return;
+            }
+            switchSection('signatureSection');
+            updateProgress(66);
+        }
+
+        function setupSignatureCanvas() {
+            const canvas = document.getElementById('signatureCanvas');
+            const ctx = canvas.getContext('2d');
+            let isDrawing = false;
+
+            function resizeCanvas() {
+                const ratio = Math.max(window.devicePixelRatio || 1, 1);
+                const displayWidth = canvas.offsetWidth;
+                const displayHeight = 250;
+                canvas.width = displayWidth * ratio;
+                canvas.height = displayHeight * ratio;
+                canvas.style.height = displayHeight + 'px';
+                ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+                ctx.lineWidth = 2;
+                ctx.lineCap = 'round';
+                ctx.strokeStyle = '#667eea';
+            }
+
+            function getPoint(e) {
+                const rect = canvas.getBoundingClientRect();
+                return {
+                    x: e.clientX - rect.left,
+                    y: e.clientY - rect.top
+                };
+            }
+
+            function startDraw(e) {
+                isDrawing = true;
+                const { x, y } = getPoint(e);
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+                canvas.setPointerCapture(e.pointerId);
+            }
+
+            function draw(e) {
+                if (!isDrawing) return;
+                const { x, y } = getPoint(e);
+                ctx.lineTo(x, y);
+                ctx.stroke();
+            }
+
+            function stopDraw(e) {
+                isDrawing = false;
+                if (e.pointerId !== undefined) {
+                    canvas.releasePointerCapture(e.pointerId);
+                }
+            }
+
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            canvas.addEventListener('pointerdown', startDraw);
+            canvas.addEventListener('pointermove', draw);
+            canvas.addEventListener('pointerup', stopDraw);
+            canvas.addEventListener('pointercancel', stopDraw);
+            canvas.addEventListener('pointerleave', stopDraw);
+        }
+
+        function clearSignature() {
+            const canvas = document.getElementById('signatureCanvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function submitVote() {
+            const canvas = document.getElementById('signatureCanvas');
+            const signatureData = canvas.toDataURL();
+
+            const vote = {
+                id: votes.length + 1,
+                voter: currentUser.fullName,
+                voterId: currentUser.voterId,
+                candidate: selectedCandidate.name,
+                signature: signatureData,
+                timestamp: new Date().toLocaleString()
+            };
+
+            votes.push(vote);
+            console.log('Vote recorded:', vote);
+
+            document.getElementById('confirmName').textContent = currentUser.fullName;
+            document.getElementById('confirmCandidate').textContent = selectedCandidate.name;
+            document.getElementById('confirmTime').textContent = vote.timestamp;
+
+            switchSection('confirmationSection');
+            updateProgress(100);
+        }
+
+        function resetApp() {
+            currentUser = null;
+            selectedCandidate = null;
+            document.getElementById('fullName').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('voterId').value = '';
+            clearSignature();
+            switchSection('loginSection');
+            updateProgress(0);
+        }
+
+        function switchSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        function goBack(sectionId) {
+            switchSection(sectionId);
+            if (sectionId === 'loginSection') updateProgress(0);
+            if (sectionId === 'candidatesSection') updateProgress(33);
+        }
+
+        function updateProgress(percent) {
+            document.getElementById('progressFill').style.width = percent + '%';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+/* Simple animated voting app styles */
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --accent:#6EE7B7;
+  --muted:#9ca3af;
+  --danger:#ff6b6b;
+  --glass: rgba(255,255,255,0.03);
+}
+*{box-sizing:border-box;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial}
+html,body,#app{height:100%;}
+body{
+  margin:0;
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(99,102,241,0.08), transparent),
+              linear-gradient(180deg,var(--bg),#071029 60%);
+  color:#e6eef8;
+  display:flex;align-items:center;justify-content:center;padding:32px;
+}
+main{width:100%;max-width:980px}
+.screen{display:none}
+.screen.active{display:block}
+.card{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  padding:24px;border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,0.7);backdrop-filter: blur(6px);
+}
+.enter-anim{animation:pop .5s ease both}
+@keyframes pop{from{transform:translateY(8px) scale(.995);opacity:0}to{transform:none;opacity:1}}
+h1,h2,h3{margin:0 0 12px 0}
+p{margin:0 0 12px 0;color:var(--muted)}
+label{display:block;margin-bottom:12px}
+input{width:100%;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+.row{display:flex;gap:10px;align-items:center}
+.btn{padding:10px 14px;border-radius:8px;border:0;cursor:pointer}
+.btn.primary{background:linear-gradient(90deg,var(--accent),#34d399);color:#022}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+.btn.danger{background:var(--danger);color:#111}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.voter-info{font-size:14px;color:var(--muted)}
+.candidates-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.candidate-card{background:var(--card);padding:16px;border-radius:12px;position:relative;overflow:hidden;cursor:pointer;transition:transform .18s ease, box-shadow .18s ease}
+.candidate-card:hover{transform:translateY(-6px);box-shadow:0 14px 40px rgba(2,6,23,0.5)}
+.candidate-photo{height:100px;border-radius:8px;background:linear-gradient(120deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted);margin-bottom:10px}
+.candidate-name{font-weight:700;margin-bottom:6px}
+.candidate-desc{color:var(--muted);font-size:13px;margin-bottom:8px}
+.candidate-actions{display:flex;gap:8px}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.signature-area{border-radius:8px;background:var(--glass);padding:8px;margin:12px 0;display:flex;justify-content:center}
+canvas{background:#061026;border-radius:6px}
+#tally-container{margin:8px 0}
+.vote-bar{height:10px;background:#062432;border-radius:999px;overflow:hidden}
+.vote-fill{height:100%;background:linear-gradient(90deg,var(--accent),#34d399)}
+.votes-list{display:flex;flex-direction:column;gap:8px}
+.vote-item{display:flex;gap:12px;align-items:center}
+.signature-thumb{width:120px;height:48px;border-radius:6px;object-fit:cover;border:1px solid rgba(255,255,255,0.04)}
+.footer{margin-top:12px;display:flex;justify-content:flex-end}
+@media (max-width:560px){
+  .card{padding:16px}
+  canvas{width:100%}
+}

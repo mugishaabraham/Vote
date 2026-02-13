@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VoteFlow</title>
+    <link rel="stylesheet" href="voteapp.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300;600;700&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="grain"></div>
+    <header class="hero">
+      <div class="hero__content">
+        <p class="eyebrow">Secure · Fast · Transparent</p>
+        <h1>VoteFlow</h1>
+        <p class="subtitle">A modern voting experience with identity capture, animated candidate cards, and a signature-ready finish.</p>
+        <button class="primary" data-scroll="#auth">Get Started</button>
+      </div>
+      <div class="hero__shape"></div>
+    </header>
+
+    <main>
+      <section id="auth" class="panel panel--auth">
+        <div class="panel__intro">
+          <h2>Voter Credentials</h2>
+          <p>Enter verified details to unlock the ballot. Your details are stored locally for demo purposes.</p>
+        </div>
+        <form id="authForm" class="card">
+          <div class="grid">
+            <label>
+              Full name
+              <input type="text" name="name" required placeholder="e.g. Amina N." />
+            </label>
+            <label>
+              Voter ID
+              <input type="text" name="voterId" required placeholder="ID-2026-092" />
+            </label>
+            <label>
+              District
+              <input type="text" name="district" required placeholder="District 4" />
+            </label>
+            <label>
+              Phone
+              <input type="tel" name="phone" required placeholder="+1 555 0101" />
+            </label>
+          </div>
+          <label class="checkbox">
+            <input type="checkbox" name="terms" required />
+            <span>I confirm I am eligible to vote in this election.</span>
+          </label>
+          <button class="primary" type="submit">Unlock Ballot</button>
+        </form>
+      </section>
+
+      <section id="ballot" class="panel panel--ballot" aria-disabled="true">
+        <div class="panel__intro">
+          <h2>Choose a Candidate</h2>
+          <p>Select one candidate for office. Hover to explore priorities, then cast your vote.</p>
+        </div>
+        <div id="candidateGrid" class="candidate-grid"></div>
+      </section>
+
+      <section id="signature" class="panel panel--signature" aria-disabled="true">
+        <div class="panel__intro">
+          <h2>Signature & Confirmation</h2>
+          <p>Sign with your finger, mouse, or stylus to certify your vote. Then finalize.</p>
+        </div>
+        <div class="signature-card">
+          <div class="signature-pad">
+            <canvas id="signatureCanvas" width="760" height="280" aria-label="Signature pad"></canvas>
+          </div>
+          <div class="signature-actions">
+            <button id="clearSignature" class="ghost" type="button">Clear</button>
+            <button id="submitVote" class="primary" type="button">Submit Vote</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="receipt" class="panel panel--receipt" aria-disabled="true">
+        <div class="panel__intro">
+          <h2>Vote Recorded</h2>
+          <p>Your vote has been recorded in the local demo ledger.</p>
+        </div>
+        <div class="receipt card">
+          <div>
+            <h3 id="receiptName">Voter</h3>
+            <p id="receiptMeta">ID · District · Phone</p>
+          </div>
+          <div class="receipt__choice">
+            <p>Selected Candidate</p>
+            <h4 id="receiptCandidate">—</h4>
+          </div>
+          <div class="receipt__stamp">
+            <span>Timestamp</span>
+            <strong id="receiptTime">—</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel panel--ledger">
+        <div class="panel__intro">
+          <h2>Vote Ledger (Local Demo)</h2>
+          <p>These entries are stored in your browser only. Refresh to keep or clear the record.</p>
+        </div>
+        <div class="ledger-actions">
+          <button id="clearLedger" class="ghost" type="button">Clear Ledger</button>
+        </div>
+        <div id="ledger" class="ledger"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Demo only. Replace local storage with a secure backend before production.</p>
+    </footer>
+
+    <script src="voteapp.js"></script>
+  </body>
+</html>

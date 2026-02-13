@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vote</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpeg" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300;600;700&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="grain"></div>
+    <header class="hero">
+      <div class="hero__content">
+        <p class="eyebrow">Secure · Fast · Transparent</p>
+        <h1>College Saint Andre Candidates Vote</h1>
+        <p class="subtitle">A modern voting experience with identity capture, animated candidate cards, and a signature-ready finish.</p>
+        <button class="primary" data-scroll="#auth">Get Started</button>
+      </div>
+      <div class="hero__shape" aria-hidden="true">
+        <div class="vote-arm">
+          <div class="vote-scene__kid">
+            <span class="kid__head"></span>
+            <span class="kid__hair"></span>
+            <span class="kid__body"></span>
+            <span class="kid__arm kid__arm--left"></span>
+            <span class="kid__arm kid__arm--right"></span>
+            <span class="kid__leg kid__leg--left"></span>
+            <span class="kid__leg kid__leg--right"></span>
+          </div>
+          <span class="vote-scene__paper">📄</span>
+          <div class="vote-scene__panel">
+            <span class="vote-scene__row"></span>
+            <span class="vote-scene__row vote-scene__row--active"></span>
+            <span class="vote-scene__row"></span>
+            <span class="vote-scene__check">✓</span>
+          </div>
+          <span class="vote-scene__thumb">👍</span>
+          <p class="vote-arm__caption">your vote matters.</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="auth" class="panel panel--auth">
+        <div class="panel__intro">
+          <h2>Voter Credentials</h2>
+          <p>Enter verified details to unlock the ballot. Your details are stored locally.</p>
+        </div>
+        <form id="authForm" class="card">
+          <div class="grid">
+            <label>
+              Full name
+              <input type="text" name="name" required placeholder="e.g. Abraham Mugisha" />
+            </label>
+            <label>
+              Student ID
+              <input type="text" name="voterId" required placeholder="e.g. STU-2026-001" />
+            </label>
+            <label>
+              Class / combination
+              <input type="text" name="district" required placeholder="e.g. S6 MCB" />
+            </label>
+            
+          </div>
+          <label class="checkbox">
+            <input type="checkbox" name="terms" required />
+            <span>I confirm I am eligible to vote in this election.</span>
+          </label>
+          <button class="primary" type="submit">Unlock Ballot</button>
+        </form>
+      </section>
+
+      <section id="ballot" class="panel panel--ballot" aria-disabled="true">
+        <div class="panel__intro">
+          <h2>Choose a Candidate</h2>
+          <p>Select one candidate for office. Hover to explore priorities, then cast your vote.</p>
+        </div>
+        <div id="candidateGrid" class="candidate-grid"></div>
+      </section>
+
+      <section id="signature" class="panel panel--signature" aria-disabled="true">
+        <div class="panel__intro">
+          <h2>Signature & Confirmation</h2>
+          <p>Sign with your finger, mouse, or stylus to certify your vote. Then finalize.</p>
+        </div>
+        <div class="signature-card">
+          <div class="signature-pad">
+            <canvas id="signatureCanvas" width="760" height="280" aria-label="Signature pad"></canvas>
+          </div>
+          <div class="signature-actions">
+            <button id="clearSignature" class="ghost" type="button">Clear</button>
+            <button id="submitVote" class="primary" type="button">Submit Vote</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="receipt" class="panel panel--receipt" aria-disabled="true">
+        <div class="panel__intro">
+          <h2>Vote Recorded</h2>
+          <p>Your vote has been recorded in the local demo ledger.</p>
+        </div>
+        <div class="receipt card">
+          <div>
+            <h3 id="receiptName">Voter</h3>
+            <p id="receiptMeta">ID · Class</p>
+          </div>
+          <div class="receipt__choice">
+            <p>Selected Candidate</p>
+            <h4 id="receiptCandidate">—</h4>
+          </div>
+          <div class="receipt__stamp">
+            <span>Timestamp</span>
+            <strong id="receiptTime">—</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel panel--ledger">
+        <div class="panel__intro">
+          <h2>Vote Ledger</h2>
+          <p>These entries are stored in your browser only. Refresh to keep or clear the record.</p>
+        </div>
+        <div id="ledger" class="ledger"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Remember to refresh your browser until the voting session is complete.</p>
+    </footer>
+
+    <script src="voteapp.js"></script>
+  </body>
+</html>
